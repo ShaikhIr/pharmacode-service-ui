@@ -1,0 +1,78 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  background: rgb(29 78 216 / 8%);
+  color: var(--app-sidebar-active);
+  &[data-tone='success'] {
+    background: rgb(22 163 74 / 10%);
+    color: #16a34a;
+  }
+  &[data-tone='danger'] {
+    background: rgb(239 68 68 / 10%);
+    color: #ef4444;
+  }
+}
+.value {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--app-text);
+}
+.label {
+  font-size: 0.85rem;
+  color: var(--app-muted);
+}
+.charts {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+.roles {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  i {
+    margin-right: 0.5rem;
+    color: var(--app-muted);
+  }
+}

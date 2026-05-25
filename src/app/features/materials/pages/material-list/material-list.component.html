@@ -1,0 +1,50 @@
+<app-page-header
+  [title]="'materials.title' | translate"
+  [subtitle]="'materials.subtitle' | translate"
+>
+  <button
+    actions
+    pButton
+    type="button"
+    icon="pi pi-plus"
+    [label]="'materials.createButton' | translate"
+    [disabled]="facade.loading()"
+    (click)="onCreateMaterial()"
+  ></button>
+  <button
+    actions
+    pButton
+    type="button"
+    class="p-button-text"
+    icon="pi pi-refresh"
+    [label]="'common.refresh' | translate"
+    [disabled]="facade.loading()"
+    (click)="onRefresh()"
+  ></button>
+</app-page-header>
+
+<app-data-table
+  [config]="tableConfig()"
+  [data]="facade.items()"
+  [total]="facade.total()"
+  [loading]="facade.loading()"
+  (queryChange)="onQueryChange($event)"
+  (rowAction)="onAction($event)"
+/>
+
+<app-create-material-dialog
+  [visible]="createDialogOpen()"
+  [saving]="facade.saving()"
+  (visibleChange)="onCreateDialogVisibility($event)"
+  (save)="onCreateSave($event)"
+/>
+
+<app-update-material-dialog
+  [visible]="updateDialogOpen()"
+  [material]="editing()"
+  [saving]="facade.saving()"
+  (visibleChange)="onUpdateDialogVisibility($event)"
+  (save)="onUpdateSave($event)"
+/>
+
+<p-confirmDialog />

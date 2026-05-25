@@ -1,0 +1,62 @@
+.filters-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+
+  :host ::ng-deep .filter-dropdown {
+    min-width: 200px;
+  }
+}
+
+.detail-section {
+  margin-bottom: 1.5rem;
+
+  .detail-row {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--surface-border);
+
+    .detail-label {
+      font-weight: 600;
+      min-width: 100px;
+    }
+  }
+}
+
+.changes-table {
+  h4 {
+    margin: 0 0 0.75rem;
+  }
+
+  .diff-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--surface-border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-ground);
+      font-weight: 600;
+    }
+
+    .field-name {
+      font-family: monospace;
+      font-weight: 500;
+    }
+
+    .value-before {
+      color: var(--red-500);
+    }
+
+    .value-after {
+      color: var(--green-500);
+    }
+  }
+}

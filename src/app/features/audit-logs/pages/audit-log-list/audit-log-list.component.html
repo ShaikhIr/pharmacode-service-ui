@@ -1,0 +1,110 @@
+<app-page-header
+  [title]="'auditLogs.title' | translate"
+  [subtitle]="'auditLogs.subtitle' | translate"
+>
+  <button
+    actions
+    pButton
+    type="button"
+    class="p-button-text"
+    icon="pi pi-refresh"
+    [label]="'common.refresh' | translate"
+    [disabled]="facade.loading()"
+    (click)="onRefresh()"
+  ></button>
+</app-page-header>
+
+<div class="filters-bar">
+  <p-dropdown
+    [options]="entityTypeOptions"
+    [(ngModel)]="entityTypeFilter"
+    optionLabel="label"
+    optionValue="value"
+    [placeholder]="'auditLogs.filters.entityType' | translate"
+    [showClear]="true"
+    (onChange)="onFilterChange()"
+    styleClass="filter-dropdown"
+  ></p-dropdown>
+
+  <p-dropdown
+    [options]="actionOptions"
+    [(ngModel)]="actionFilter"
+    optionLabel="label"
+    optionValue="value"
+    [placeholder]="'auditLogs.filters.action' | translate"
+    [showClear]="true"
+    (onChange)="onFilterChange()"
+    styleClass="filter-dropdown"
+  ></p-dropdown>
+</div>
+
+<app-data-table
+  [config]="tableConfig()"
+  [data]="facade.items()"
+  [total]="facade.total()"
+  [loading]="facade.loading()"
+  (queryChange)="onQueryChange($event)"
+  (rowAction)="onAction($event)"
+/>
+
+<p-dialog
+  [header]="'auditLogs.detail.title' | translate"
+  [visible]="detailDialogVisible()"
+  (visibleChange)="onDetailDialogVisibility($event)"
+  [modal]="true"
+  [style]="{ width: '700px' }"
+  [closable]="true"
+>
+  @if (selectedLog(); as log) {
+    <div class="detail-section">
+      <div class="detail-row">
+        <span class="detail-label">{{ 'auditLogs.detail.entity' | translate }}:</span>
+        <span>{{ log.entityType }} #{{ log.entityId }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">{{ 'auditLogs.detail.action' | translate }}:</span>
+        <span>{{ log.action }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">{{ 'auditLogs.detail.user' | translate }}:</span>
+        <span>{{ log.performedBy.username }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">{{ 'auditLogs.detail.date' | translate }}:</span>
+        <span>{{ log.performedAt | date: 'medium' }}</span>
+      </div>
+      <div class="detail-row" *ngIf="log.ipAddress">
+        <span class="detail-label">{{ 'auditLogs.detail.ip' | translate }}:</span>
+        <span>{{ log.ipAddress }}</span>
+      </div>
+      <div class="detail-row" *ngIf="log.remarks">
+        <span class="detail-label">{{ 'auditLogs.detail.remarks' | translate }}:</span>
+        <span>{{ log.remarks }}</span>
+      </div>
+    </div>
+
+    @if (getChangedFields(log).length > 0) {
+      <div class="changes-table">
+        <h4>{{ 'auditLogs.detail.changes' | translate }}</h4>
+        <table class="diff-table">
+          <thead>
+            <tr>
+              <th>{{ 'auditLogs.detail.field' | translate }}</th>
+              <th>{{ 'auditLogs.detail.before' | translate }}</th>
+              <th>{{ 'auditLogs.detail.after' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (change of getChangedFields(log); track change.field) {
+              <tr>
+                <td class="field-name">{{ change.field }}</td>
+                <td class="value-before">{{ change.before }}</td>
+                <td class="value-after">{{ change.after }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+</p-dialog>

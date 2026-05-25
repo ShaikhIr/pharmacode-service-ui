@@ -1,0 +1,116 @@
+{
+  "app": {
+    "name": "Pharmacode"
+  },
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "refresh": "Actualiser",
+    "search": "Rechercher…",
+    "actions": "Actions",
+    "yes": "Oui",
+    "no": "Non",
+    "confirm": "Veuillez confirmer",
+    "loading": "Chargement…",
+    "noResults": "Aucun résultat",
+    "export": "Exporter",
+    "exportCsv": "Exporter en CSV",
+    "exportXlsx": "Exporter en Excel",
+    "exportPdf": "Exporter en PDF",
+    "language": "Langue",
+    "theme": "Thème",
+    "brand": "Marque",
+    "signOut": "Se déconnecter"
+  },
+  "auth": {
+    "welcomeBack": "Heureux de vous revoir",
+    "signInLede": "Connectez-vous à votre espace Pharmacode.",
+    "createAccount": "Créez votre compte",
+    "registerLede": "Démarrez avec Pharmacode en moins d'une minute.",
+    "identifier": "Identifiant ou e-mail",
+    "identifierRequired": "L'identifiant ou l'e-mail est requis",
+    "password": "Mot de passe",
+    "passwordRequired": "Le mot de passe est requis",
+    "passwordMin": "Au moins 8 caractères",
+    "passwordRule": "Min. 8 car. · maj., min., chiffre",
+    "rememberMe": "Garder ma session",
+    "signIn": "Connexion",
+    "noAccount": "Pas de compte ?",
+    "createOne": "En créer un",
+    "alreadyRegistered": "Déjà inscrit ?",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "username": "Nom d'utilisateur",
+    "email": "E-mail",
+    "usernamePattern": "Lettres, chiffres, point, tiret et tiret bas uniquement",
+    "usernameLength": "3 à 64 caractères requis",
+    "emailInvalid": "Un e-mail valide est requis",
+    "registerSubmit": "Créer le compte"
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "administration": "Administration",
+    "users": "Utilisateurs"
+  },
+  "dashboard": {
+    "welcome": "Bienvenue, {{name}}",
+    "subtitle": "Aperçu rapide de votre espace.",
+    "stats": {
+      "sessions": "Sessions actives",
+      "roles": "Rôles attribués",
+      "status": "Statut du compte"
+    },
+    "profile": "Profil",
+    "quickLinks": "Liens rapides",
+    "manageUsers": "Gérer les utilisateurs (admin)",
+    "settings": "Paramètres du compte",
+    "apiDocs": "Documentation API",
+    "charts": {
+      "logins": "Connexions (7 derniers jours)",
+      "rolesBreakdown": "Répartition des rôles"
+    }
+  },
+  "users": {
+    "title": "Utilisateurs",
+    "subtitle": "Gérer les comptes et leurs rôles.",
+    "columns": {
+      "id": "ID",
+      "username": "Identifiant",
+      "name": "Nom",
+      "email": "E-mail",
+      "status": "Statut",
+      "roles": "Rôles",
+      "created": "Créé le"
+    },
+    "status": {
+      "active": "Actif",
+      "disabled": "Désactivé"
+    },
+    "actions": {
+      "assignRoles": "Attribuer des rôles"
+    },
+    "rolesDialog": {
+      "title": "Rôles · {{username}}",
+      "section": "Attribution de rôles",
+      "description": "Sélectionnez un ou plusieurs rôles. L'utilisateur héritera de toutes les permissions associées.",
+      "rolesField": "Rôles",
+      "submit": "Enregistrer les rôles"
+    },
+    "search": "Rechercher des utilisateurs…",
+    "empty": "Aucun utilisateur"
+  },
+  "errors": {
+    "network": "Serveur injoignable. Vérifiez votre connexion.",
+    "forbidden": "Accès refusé",
+    "server": "Erreur du serveur"
+  },
+  "notifications": {
+    "welcomeBack": "Heureux de vous revoir !",
+    "signedOut": "Vous êtes déconnecté.",
+    "accountCreated": "Compte créé. Vous pouvez vous connecter.",
+    "rolesUpdated": "Rôles mis à jour pour {{username}}",
+    "noPageAccess": "Vous n'avez pas accès à cette page."
+  }
+}

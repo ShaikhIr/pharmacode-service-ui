@@ -1,0 +1,56 @@
+<app-page-header
+  [title]="'users.title' | translate"
+  [subtitle]="'users.subtitle' | translate"
+>
+  <button
+    actions
+    pButton
+    type="button"
+    icon="pi pi-plus"
+    [label]="'users.createButton' | translate"
+    [disabled]="facade.loading()"
+    (click)="onCreateUser()"
+  ></button>
+  <button
+    actions
+    pButton
+    type="button"
+    class="p-button-text"
+    icon="pi pi-refresh"
+    [label]="'common.refresh' | translate"
+    [disabled]="facade.loading()"
+    (click)="onRefresh()"
+  ></button>
+</app-page-header>
+
+<app-data-table
+  [config]="tableConfig()"
+  [data]="facade.items()"
+  [total]="facade.total()"
+  [loading]="facade.loading()"
+  (queryChange)="onQueryChange($event)"
+  (rowAction)="onAction($event)"
+>
+  <ng-template pTemplate="roles" let-row>
+    <div class="role-tags">
+      @for (role of row.roles; track role.id) {
+        <p-tag [value]="role.name" [severity]="roleSeverity(role.name)" rounded="true" />
+      }
+    </div>
+  </ng-template>
+</app-data-table>
+
+<app-create-user-dialog
+  [visible]="createDialogOpen()"
+  [saving]="facade.saving()"
+  (visibleChange)="onCreateDialogVisibility($event)"
+  (save)="onCreateSave($event)"
+/>
+
+<app-user-roles-dialog
+  [visible]="rolesDialogOpen()"
+  [user]="editing()"
+  [saving]="facade.saving()"
+  (visibleChange)="onRolesDialogVisibility($event)"
+  (save)="onSave($event)"
+/>

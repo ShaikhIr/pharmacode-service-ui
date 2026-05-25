@@ -1,0 +1,69 @@
+:host {
+  display: block;
+  background: var(--surface-card, #fff);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--surface-border, #e5e7eb);
+  flex-wrap: wrap;
+}
+
+.search {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  i {
+    position: absolute;
+    left: 0.75rem;
+    color: var(--app-muted);
+    pointer-events: none;
+  }
+  input {
+    padding-left: 2rem;
+    min-width: 240px;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.actions-col {
+  text-align: right !important;
+}
+
+.row-actions {
+  display: inline-flex;
+  gap: 0.25rem;
+  justify-content: flex-end;
+}
+
+.empty {
+  text-align: center;
+  padding: 2.5rem 1rem !important;
+  color: var(--app-muted);
+  i {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  p {
+    margin: 0;
+  }
+}
+
+::ng-deep .p-datatable .p-datatable-thead > tr > th {
+  background: transparent;
+  font-weight: 600;
+  color: var(--app-text);
+}

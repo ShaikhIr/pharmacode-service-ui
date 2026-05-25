@@ -1,0 +1,11 @@
+body.brand-emerald {
+  --brand-primary: #047857;
+  --brand-primary-strong: #065f46;
+  --brand-accent: #10b981;
+
+  --app-sidebar-active: #047857;
+}
+
+body.brand-emerald.theme-dark {
+  --app-sidebar-active: #34d399;
+}

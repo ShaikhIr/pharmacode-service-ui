@@ -1,0 +1,59 @@
+<app-page-header
+  [title]="'dashboard.welcome' | translate: { name: displayName() }"
+  [subtitle]="'dashboard.subtitle' | translate"
+/>
+
+<section class="stats">
+  @for (stat of stats(); track stat.labelKey) {
+    <div class="stat-card app-card">
+      <div class="icon" [attr.data-tone]="stat.tone">
+        <i [class]="stat.icon"></i>
+      </div>
+      <div>
+        <div class="value">{{ stat.value }}</div>
+        <div class="label">{{ stat.labelKey | translate }}</div>
+      </div>
+    </div>
+  }
+</section>
+
+<section class="charts">
+  <p-card [header]="'dashboard.charts.logins' | translate">
+    <app-chart type="line" [data]="loginsChart" [options]="chartOptions" [height]="220" />
+  </p-card>
+  <p-card [header]="'dashboard.charts.rolesBreakdown' | translate">
+    <app-chart type="doughnut" [data]="rolesChart" [options]="chartOptions" [height]="220" />
+  </p-card>
+</section>
+
+<section class="grid">
+  <p-card [header]="'dashboard.profile' | translate" styleClass="profile-card">
+    <div class="profile">
+      <div><strong>{{ 'auth.username' | translate }}:</strong> {{ user()?.username }}</div>
+      <div><strong>{{ 'auth.email' | translate }}:</strong> {{ user()?.email }}</div>
+      <div class="roles">
+        <strong>{{ 'users.columns.roles' | translate }}:</strong>
+        @for (role of roles(); track role) {
+          <p-tag [value]="role" severity="info" rounded="true" />
+        }
+      </div>
+    </div>
+  </p-card>
+
+  <p-card [header]="'dashboard.quickLinks' | translate" styleClass="links-card">
+    <ul class="links">
+      <li>
+        <i class="pi pi-book"></i>
+        <a href="/api/swagger-ui/index.html" target="_blank">{{ 'dashboard.apiDocs' | translate }}</a>
+      </li>
+      <li *appHasRole="adminRoles">
+        <i class="pi pi-users"></i>
+        <a href="/users">{{ 'dashboard.manageUsers' | translate }}</a>
+      </li>
+      <li>
+        <i class="pi pi-cog"></i>
+        <a href="#">{{ 'dashboard.settings' | translate }}</a>
+      </li>
+    </ul>
+  </p-card>
+</section>

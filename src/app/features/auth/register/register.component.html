@@ -1,0 +1,69 @@
+<h1>{{ 'auth.createAccount' | translate }}</h1>
+<p class="lede">{{ 'auth.registerLede' | translate }}</p>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="auth-form" novalidate>
+  <div class="grid">
+    <div class="field">
+      <label for="firstName">{{ 'auth.firstName' | translate }}</label>
+      <input id="firstName" pInputText type="text" formControlName="firstName">
+      @if (ctrl('firstName').touched && ctrl('firstName').invalid) {
+        <small class="field-error">{{ 'auth.firstName' | translate }}</small>
+      }
+    </div>
+    <div class="field">
+      <label for="lastName">{{ 'auth.lastName' | translate }}</label>
+      <input id="lastName" pInputText type="text" formControlName="lastName">
+      @if (ctrl('lastName').touched && ctrl('lastName').invalid) {
+        <small class="field-error">{{ 'auth.lastName' | translate }}</small>
+      }
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="username">{{ 'auth.username' | translate }}</label>
+    <input id="username" pInputText type="text" autocomplete="username" formControlName="username">
+    @if (ctrl('username').touched && ctrl('username').errors?.['pattern']) {
+      <small class="field-error">{{ 'auth.usernamePattern' | translate }}</small>
+    } @else if (ctrl('username').touched && ctrl('username').invalid) {
+      <small class="field-error">{{ 'auth.usernameLength' | translate }}</small>
+    }
+  </div>
+
+  <div class="field">
+    <label for="email">{{ 'auth.email' | translate }}</label>
+    <input id="email" pInputText type="email" autocomplete="email" formControlName="email">
+    @if (ctrl('email').touched && ctrl('email').invalid) {
+      <small class="field-error">{{ 'auth.emailInvalid' | translate }}</small>
+    }
+  </div>
+
+  <div class="field">
+    <label for="password">{{ 'auth.password' | translate }}</label>
+    <p-password
+      inputId="password"
+      formControlName="password"
+      [toggleMask]="true"
+      autocomplete="new-password"
+      styleClass="w-full"
+      inputStyleClass="w-full"
+    />
+    @if (ctrl('password').touched && ctrl('password').invalid) {
+      <small class="field-error">{{ 'auth.passwordRule' | translate }}</small>
+    }
+  </div>
+
+  <button
+    pButton
+    type="submit"
+    [label]="'auth.registerSubmit' | translate"
+    icon="pi pi-user-plus"
+    class="w-full"
+    [loading]="busy()"
+    [disabled]="busy() || form.invalid"
+  ></button>
+
+  <p class="alt">
+    {{ 'auth.alreadyRegistered' | translate }}
+    <a routerLink="/auth/login">{{ 'auth.signIn' | translate }}</a>
+  </p>
+</form>

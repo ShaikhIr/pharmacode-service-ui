@@ -1,0 +1,47 @@
+.dyn-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--app-text);
+}
+
+.req {
+  color: var(--red-600, #dc2626);
+  margin-left: 0.15rem;
+}
+
+.helper {
+  color: var(--app-muted);
+  font-size: 0.8rem;
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+::ng-deep .p-password,
+::ng-deep .p-password input,
+::ng-deep .p-inputnumber,
+::ng-deep .p-inputnumber input,
+::ng-deep .p-dropdown,
+::ng-deep .p-multiselect,
+::ng-deep .p-calendar,
+::ng-deep .p-calendar input {
+  width: 100%;
+}

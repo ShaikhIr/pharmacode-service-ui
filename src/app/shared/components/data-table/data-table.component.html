@@ -1,0 +1,157 @@
+<div class="table-toolbar">
+  @if (config.globalSearch !== false) {
+    <span class="p-input-icon-left search">
+      <i class="pi pi-search"></i>
+      <input
+        pInputText
+        type="search"
+        [placeholder]="config.globalSearchPlaceholder ?? ('common.search' | translate)"
+        [ngModel]="searchTerm()"
+        (ngModelChange)="onSearch($event)"
+        aria-label="Search table"
+      />
+    </span>
+  }
+
+  <div class="actions">
+    <ng-content select="[toolbar]" />
+    @if (config.exportable) {
+      <p-splitButton
+        [label]="'common.exportCsv' | translate"
+        icon="pi pi-download"
+        styleClass="p-button-sm p-button-text"
+        appendTo="body"
+        [model]="exportMenu()"
+        [disabled]="loading || !data.length"
+        (onClick)="onExportPrimary()"
+      ></p-splitButton>
+    }
+  </div>
+</div>
+
+<p-confirmPopup />
+
+<p-table
+  #table
+  [value]="data"
+  [lazy]="true"
+  [paginator]="true"
+  [rows]="pageSize()"
+  [rowsPerPageOptions]="pageSizeOptions()"
+  [totalRecords]="total"
+  [loading]="loading"
+  [showCurrentPageReport]="true"
+  [responsiveLayout]="'scroll'"
+  [dataKey]="config.rowKey ?? 'id'"
+  [selectionMode]="config.selection === 'none' ? null : config.selection ?? null"
+  [selection]="currentSelection()"
+  (selectionChange)="onSelectionChange($event)"
+  (onLazyLoad)="onLazyLoad($event)"
+  currentPageReportTemplate="{first}–{last} of {totalRecords}"
+  [styleClass]="tableStyleClass()"
+>
+  <ng-template pTemplate="header">
+    <tr>
+      @if (config.selection === 'multiple') {
+        <th style="width: 3rem">
+          <p-tableHeaderCheckbox />
+        </th>
+      } @else if (config.selection === 'single') {
+        <th style="width: 3rem"></th>
+      }
+      @for (col of visibleColumns(); track col.field) {
+        <th
+          [style.width]="col.width"
+          [style.min-width]="col.minWidth"
+          [style.text-align]="col.align ?? 'left'"
+          [pSortableColumn]="col.sortable ? col.field : ''"
+          [pSortableColumnDisabled]="!col.sortable"
+        >
+          {{ col.header }}
+          @if (col.sortable) {
+            <p-sortIcon [field]="col.field" />
+          }
+        </th>
+      }
+      @if (visibleActions().length) {
+        <th class="actions-col" style="width: 1%; white-space: nowrap">Actions</th>
+      }
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-row>
+    <tr [pSelectableRow]="row">
+      @if (config.selection === 'multiple') {
+        <td><p-tableCheckbox [value]="row" /></td>
+      } @else if (config.selection === 'single') {
+        <td><p-tableRadioButton [value]="row" /></td>
+      }
+      @for (col of visibleColumns(); track col.field) {
+        <td [style.text-align]="col.align ?? 'left'">
+          @switch (col.type) {
+            @case ('custom') {
+              @if (templateRef(col.templateName); as tpl) {
+                <ng-container
+                  *ngTemplateOutlet="
+                    tpl;
+                    context: { $implicit: row, value: read(row, col.field), column: col }
+                  "
+                />
+              }
+            }
+            @case ('tag') {
+              <p-tag [value]="renderCell(row, col)" [severity]="resolveSeverity(col, row)" />
+            }
+            @case ('boolean') {
+              <i
+                [class]="read(row, col.field) ? 'pi pi-check-circle text-green-500' : 'pi pi-times-circle text-red-500'"
+              ></i>
+            }
+            @case ('image') {
+              @if (read(row, col.field); as src) {
+                <img [src]="src" [alt]="col.header" style="height: 32px; width: auto; display: block;" />
+              }
+            }
+            @default {
+              {{ renderCell(row, col) }}
+            }
+          }
+        </td>
+      }
+      @if (visibleActions().length) {
+        <td class="actions-col">
+          <div class="row-actions">
+            @for (action of visibleActions(); track action.key) {
+              @if (isActionVisible(action, row)) {
+                <button
+                  pButton
+                  type="button"
+                  class="p-button-text p-button-sm"
+                  [class]="
+                    'p-button-text p-button-sm ' +
+                    (action.severity ? 'p-button-' + action.severity : '')
+                  "
+                  [icon]="action.icon"
+                  [label]="action.label ?? ''"
+                  [pTooltip]="action.tooltip ?? action.label ?? ''"
+                  tooltipPosition="left"
+                  [disabled]="isActionDisabled(action, row)"
+                  (click)="onAction($event, action, row)"
+                ></button>
+              }
+            }
+          </div>
+        </td>
+      }
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td [attr.colspan]="visibleColumns().length + (visibleActions().length ? 1 : 0) + (config.selection !== 'none' && config.selection ? 1 : 0)" class="empty">
+        <i class="pi pi-inbox"></i>
+        <p>{{ config.emptyMessage ?? 'No records found' }}</p>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

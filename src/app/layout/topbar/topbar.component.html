@@ -1,0 +1,59 @@
+<header class="topbar">
+  <div class="left">
+    <button
+      pButton
+      type="button"
+      class="p-button-text p-button-sm"
+      icon="pi pi-bars"
+      aria-label="Toggle sidebar"
+      (click)="onToggleSidebar()"
+    ></button>
+    <app-breadcrumbs />
+  </div>
+
+  <div class="right">
+    <p-menu #langM [model]="languageMenu()" [popup]="true" appendTo="body" />
+    <button
+      pButton
+      type="button"
+      class="p-button-text p-button-sm lang-trigger"
+      [attr.aria-label]="'common.language' | translate"
+      (click)="langM.toggle($event)"
+    >
+      <i class="pi pi-globe"></i>
+      <span class="lang-label">{{ currentLang() | uppercase }}</span>
+    </button>
+
+    <p-menu #brandM [model]="brandMenu()" [popup]="true" appendTo="body" />
+    <button
+      pButton
+      type="button"
+      class="p-button-text p-button-sm"
+      icon="pi pi-palette"
+      [attr.aria-label]="'common.brand' | translate"
+      (click)="brandM.toggle($event)"
+    ></button>
+
+    <button
+      pButton
+      type="button"
+      class="p-button-text p-button-sm"
+      [icon]="isDark() ? 'pi pi-sun' : 'pi pi-moon'"
+      [attr.aria-label]="'common.theme' | translate"
+      (click)="onToggleTheme()"
+    ></button>
+
+    <p-menu #profileM [model]="profileMenu()" [popup]="true" appendTo="body" />
+    <button
+      pButton
+      type="button"
+      class="p-button-text profile-trigger"
+      (click)="profileM.toggle($event)"
+      aria-label="Open profile menu"
+    >
+      <p-avatar [label]="initials()" shape="circle" styleClass="avatar" />
+      <span class="hide-mobile">{{ displayName() }}</span>
+      <i class="pi pi-chevron-down hide-mobile"></i>
+    </button>
+  </div>
+</header>

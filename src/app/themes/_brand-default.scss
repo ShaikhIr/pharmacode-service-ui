@@ -1,0 +1,11 @@
+body.brand-default {
+  --brand-primary: #1d4ed8;
+  --brand-primary-strong: #1e40af;
+  --brand-accent: #0ea5e9;
+
+  --app-sidebar-active: #1d4ed8;
+}
+
+body.brand-default.theme-dark {
+  --app-sidebar-active: #60a5fa;
+}

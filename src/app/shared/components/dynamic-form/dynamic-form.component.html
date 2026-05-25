@@ -1,0 +1,46 @@
+@if (form) {
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="dyn-form" novalidate>
+    @for (section of visibleSections(); track $index) {
+      <fieldset class="section">
+        @if (section.title) {
+          <legend>
+            {{ section.title }}
+            @if (section.description) {
+              <small>{{ section.description }}</small>
+            }
+          </legend>
+        }
+        <div class="grid">
+          @for (field of section.fields; track field.name) {
+            @if (isFieldVisible(field)) {
+              <div [class]="'field-cell ' + widthClass(field)">
+                <app-dynamic-field [field]="field" [form]="form" />
+              </div>
+            }
+          }
+        </div>
+      </fieldset>
+    }
+
+    <div class="actions">
+      @if (schema.showCancel ?? true) {
+        <button
+          pButton
+          type="button"
+          class="p-button-text"
+          [label]="schema.cancelLabel ?? 'Cancel'"
+          [disabled]="loading"
+          (click)="onCancel()"
+        ></button>
+      }
+      <button
+        pButton
+        type="submit"
+        [label]="schema.submitLabel ?? 'Save'"
+        icon="pi pi-check"
+        [loading]="loading"
+        [disabled]="loading || disableSubmit || form.invalid"
+      ></button>
+    </div>
+  </form>
+}

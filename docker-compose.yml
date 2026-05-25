@@ -1,0 +1,26 @@
+services:
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pharmacode-ui:latest
+    container_name: pharmacode-ui
+    ports:
+      - "8081:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  # The API container is referenced by nginx.conf as `http://api:8080`.
+  # Replace this stub with your real backend image, or run alongside the
+  # pharmacode-service-api project on the same docker network.
+  api:
+    image: pharmacode-api:latest
+    container_name: pharmacode-api
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+networks:
+  default:
+    name: pharmacode-net

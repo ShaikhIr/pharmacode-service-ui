@@ -1,0 +1,131 @@
+<div [formGroup]="form" class="dyn-field" [class.dyn-invalid]="isInvalid()">
+  <label [for]="field.name">
+    {{ field.label }}
+    @if (field.required) {
+      <span class="req" aria-hidden="true">*</span>
+    }
+  </label>
+
+  @switch (field.type) {
+    @case ('text') {
+      <input
+        pInputText
+        type="text"
+        [id]="field.name"
+        [formControlName]="field.name"
+        [placeholder]="field.placeholder ?? ''"
+        [readonly]="field.readonly ?? false"
+        [autocomplete]="field.autocomplete ?? null"
+        [autofocus]="field.autofocus ?? false"
+      />
+    }
+    @case ('email') {
+      <input
+        pInputText
+        type="email"
+        [id]="field.name"
+        [formControlName]="field.name"
+        [placeholder]="field.placeholder ?? ''"
+        [readonly]="field.readonly ?? false"
+        [autocomplete]="field.autocomplete ?? 'email'"
+      />
+    }
+    @case ('password') {
+      <p-password
+        [inputId]="field.name"
+        [formControlName]="field.name"
+        [feedback]="false"
+        [toggleMask]="true"
+        [placeholder]="field.placeholder ?? ''"
+        styleClass="w-full"
+        inputStyleClass="w-full"
+      />
+    }
+    @case ('number') {
+      <p-inputNumber
+        [inputId]="field.name"
+        [formControlName]="field.name"
+        [min]="field.min"
+        [max]="field.max"
+        [step]="field.step ?? 1"
+        [placeholder]="field.placeholder ?? ''"
+        [showButtons]="false"
+        styleClass="w-full"
+      />
+    }
+    @case ('textarea') {
+      <textarea
+        pInputTextarea
+        [id]="field.name"
+        [formControlName]="field.name"
+        [rows]="field.rows ?? 3"
+        [placeholder]="field.placeholder ?? ''"
+      ></textarea>
+    }
+    @case ('select') {
+      <p-dropdown
+        [inputId]="field.name"
+        [formControlName]="field.name"
+        [options]="resolvedOptions()"
+        [filter]="field.showFilter ?? false"
+        [placeholder]="field.placeholder ?? 'Select…'"
+        appendTo="body"
+        styleClass="w-full"
+      />
+    }
+    @case ('multiselect') {
+      <p-multiSelect
+        [inputId]="field.name"
+        [formControlName]="field.name"
+        [options]="resolvedOptions()"
+        [filter]="field.showFilter ?? true"
+        [placeholder]="field.placeholder ?? 'Select…'"
+        [display]="'chip'"
+        appendTo="body"
+        styleClass="w-full"
+      />
+    }
+    @case ('checkbox') {
+      <p-checkbox
+        [inputId]="field.name"
+        [formControlName]="field.name"
+        [binary]="true"
+      />
+    }
+    @case ('switch') {
+      <p-inputSwitch [inputId]="field.name" [formControlName]="field.name" />
+    }
+    @case ('date') {
+      <p-calendar
+        [inputId]="field.name"
+        [formControlName]="field.name"
+        [placeholder]="field.placeholder ?? ''"
+        [showIcon]="true"
+        appendTo="body"
+        styleClass="w-full"
+      />
+    }
+    @case ('radio') {
+      <div class="radio-group">
+        @for (opt of resolvedOptions(); track opt.value) {
+          <label class="radio-option">
+            <p-radioButton
+              [name]="field.name"
+              [value]="opt.value"
+              [formControlName]="field.name"
+              [inputId]="field.name + '-' + opt.value"
+            />
+            <span>{{ opt.label }}</span>
+          </label>
+        }
+      </div>
+    }
+  }
+
+  @if (field.helper && !isInvalid()) {
+    <small class="helper">{{ field.helper }}</small>
+  }
+  @for (msg of errors; track msg) {
+    <small class="field-error">{{ msg }}</small>
+  }
+</div>

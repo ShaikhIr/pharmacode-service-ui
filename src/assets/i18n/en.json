@@ -1,0 +1,400 @@
+{
+  "app": {
+    "name": "Pharmacode"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "refresh": "Refresh",
+    "search": "Search…",
+    "actions": "Actions",
+    "yes": "Yes",
+    "no": "No",
+    "confirm": "Please confirm",
+    "loading": "Loading…",
+    "noResults": "No records found",
+    "export": "Export",
+    "exportCsv": "Export CSV",
+    "exportXlsx": "Export Excel",
+    "exportPdf": "Export PDF",
+    "language": "Language",
+    "theme": "Theme",
+    "brand": "Brand",
+    "signOut": "Sign out"
+  },
+  "auth": {
+    "welcomeBack": "Welcome back",
+    "signInLede": "Sign in to your Pharmacode workspace.",
+    "createAccount": "Create your account",
+    "registerLede": "Start your Pharmacode journey in under a minute.",
+    "identifier": "Username or email",
+    "identifierRequired": "Username or email is required",
+    "password": "Password",
+    "passwordRequired": "Password is required",
+    "passwordMin": "At least 8 characters",
+    "passwordRule": "Min 8 chars · upper, lower, digit",
+    "rememberMe": "Keep me signed in",
+    "signIn": "Sign in",
+    "noAccount": "No account?",
+    "createOne": "Create one",
+    "alreadyRegistered": "Already registered?",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "username": "Username",
+    "email": "Email",
+    "usernamePattern": "Letters, digits, dot, dash and underscore only",
+    "usernameLength": "3-64 characters required",
+    "emailInvalid": "A valid email is required",
+    "registerSubmit": "Create account"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "administration": "Administration",
+    "users": "Users",
+    "plants": "Plants",
+    "companyCodes": "Company Codes",
+    "materials": "Materials",
+    "pharmaCodeGroups": "Pharma Code Groups",
+    "pharmaCodes": "Pharma Codes",
+    "auditLogs": "Audit Logs"
+  },
+  "dashboard": {
+    "welcome": "Welcome, {{name}}",
+    "subtitle": "Here's a quick view of your workspace.",
+    "stats": {
+      "sessions": "Active sessions",
+      "roles": "Roles assigned",
+      "status": "Account status"
+    },
+    "profile": "Profile",
+    "quickLinks": "Quick links",
+    "manageUsers": "Manage users (admin)",
+    "settings": "Account settings",
+    "apiDocs": "API documentation",
+    "charts": {
+      "logins": "Logins (last 7 days)",
+      "rolesBreakdown": "Roles breakdown"
+    }
+  },
+  "users": {
+    "title": "Users",
+    "subtitle": "Manage user accounts and role assignments.",
+    "createButton": "Create user",
+    "columns": {
+      "id": "ID",
+      "username": "Username",
+      "name": "Name",
+      "email": "Email",
+      "status": "Status",
+      "roles": "Roles",
+      "created": "Created"
+    },
+    "status": {
+      "active": "Active",
+      "disabled": "Disabled"
+    },
+    "actions": {
+      "assignRoles": "Assign roles"
+    },
+    "rolesDialog": {
+      "title": "Roles · {{username}}",
+      "section": "Role assignments",
+      "description": "Pick one or more roles. The user will inherit all selected permissions.",
+      "rolesField": "Roles",
+      "submit": "Save roles"
+    },
+    "createDialog": {
+      "title": "Create new user",
+      "personalInfo": "Personal information",
+      "accountInfo": "Account credentials",
+      "firstName": "First name",
+      "firstNamePlaceholder": "Jane",
+      "lastName": "Last name",
+      "lastNamePlaceholder": "Smith",
+      "username": "Username",
+      "usernamePlaceholder": "jane.smith",
+      "usernameHelper": "Letters, digits, dot, underscore, and dash only",
+      "email": "Email address",
+      "emailPlaceholder": "jane.smith@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "Enter a secure password",
+      "passwordHelper": "At least 8 characters with uppercase, lowercase, and digit",
+      "submit": "Create user"
+    },
+    "search": "Search users…",
+    "empty": "No users to show"
+  },
+  "plants": {
+    "title": "Plants",
+    "subtitle": "Manage plant master data.",
+    "createButton": "Create plant",
+    "columns": {
+      "id": "ID",
+      "code": "Code",
+      "name": "Name",
+      "companyCode": "Company Code",
+      "created": "Created"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "createDialog": {
+      "title": "Create new plant",
+      "code": "Plant code",
+      "codePlaceholder": "PLT-001",
+      "codeHelper": "Uppercase letters, digits, underscore, and dash only",
+      "name": "Plant name",
+      "namePlaceholder": "Main Production Plant",
+      "companyCode": "Company Code",
+      "companyCodePlaceholder": "Select a company code",
+      "submit": "Create plant"
+    },
+    "updateDialog": {
+      "title": "Edit plant · {{name}}",
+      "titleDefault": "Edit plant",
+      "code": "Plant code",
+      "codePlaceholder": "PLT-001",
+      "codeHelper": "Uppercase letters, digits, underscore, and dash only",
+      "name": "Plant name",
+      "namePlaceholder": "Main Production Plant",
+      "companyCode": "Company Code",
+      "companyCodePlaceholder": "Select a company code",
+      "submit": "Update plant"
+    },
+    "deleteConfirm": {
+      "header": "Confirm deletion",
+      "message": "Are you sure you want to delete {{name}}? This action cannot be undone.",
+      "accept": "Delete",
+      "reject": "Cancel"
+    },
+    "search": "Search plants…",
+    "empty": "No plants to show"
+  },
+  "companyCodes": {
+    "title": "Company Codes",
+    "subtitle": "Manage company code master data.",
+    "createButton": "Create company code",
+    "columns": {
+      "id": "ID",
+      "code": "Code",
+      "name": "Name",
+      "created": "Created"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "createDialog": {
+      "title": "Create new company code",
+      "code": "Company code",
+      "codePlaceholder": "CC-001",
+      "codeHelper": "Uppercase letters, digits, underscore, and dash only",
+      "name": "Company name",
+      "namePlaceholder": "Pharma Corp India",
+      "submit": "Create company code"
+    },
+    "updateDialog": {
+      "title": "Edit company code · {{name}}",
+      "titleDefault": "Edit company code",
+      "code": "Company code",
+      "codePlaceholder": "CC-001",
+      "codeHelper": "Uppercase letters, digits, underscore, and dash only",
+      "name": "Company name",
+      "namePlaceholder": "Pharma Corp India",
+      "submit": "Update company code"
+    },
+    "deleteConfirm": {
+      "header": "Confirm deletion",
+      "message": "Are you sure you want to delete {{name}}? This action cannot be undone.",
+      "accept": "Delete",
+      "reject": "Cancel"
+    },
+    "search": "Search company codes…",
+    "empty": "No company codes to show"
+  },
+  "materials": {
+    "title": "Materials",
+    "subtitle": "Manage material master data.",
+    "createButton": "Create material",
+    "columns": {
+      "id": "ID",
+      "materialCode": "Material Code",
+      "materialGroup": "Group",
+      "description": "Description",
+      "plant": "Plant",
+      "created": "Created"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "createDialog": {
+      "title": "Create new material",
+      "materialCode": "Material code",
+      "materialCodePlaceholder": "MAT-001",
+      "materialCodeHelper": "Uppercase letters, digits, underscore, and dash only",
+      "materialGroup": "Material group",
+      "materialGroupPlaceholder": "RAW_MATERIAL",
+      "description": "Description",
+      "descriptionPlaceholder": "Paracetamol 500mg Tablet",
+      "plant": "Plant",
+      "plantPlaceholder": "Select a plant",
+      "submit": "Create material"
+    },
+    "updateDialog": {
+      "title": "Edit material · {{code}}",
+      "titleDefault": "Edit material",
+      "materialCode": "Material code",
+      "materialCodePlaceholder": "MAT-001",
+      "materialCodeHelper": "Uppercase letters, digits, underscore, and dash only",
+      "materialGroup": "Material group",
+      "materialGroupPlaceholder": "RAW_MATERIAL",
+      "description": "Description",
+      "descriptionPlaceholder": "Paracetamol 500mg Tablet",
+      "plant": "Plant",
+      "plantPlaceholder": "Select a plant",
+      "submit": "Update material"
+    },
+    "deleteConfirm": {
+      "header": "Confirm deletion",
+      "message": "Are you sure you want to delete {{code}}? This action cannot be undone.",
+      "accept": "Delete",
+      "reject": "Cancel"
+    },
+    "search": "Search materials…",
+    "empty": "No materials to show"
+  },
+  "pharmaGroups": {
+    "title": "Pharma Code Groups",
+    "subtitle": "Configure material groups and their sequence ranges.",
+    "createButton": "Create group",
+    "createTitle": "Create new group",
+    "editTitle": "Edit group · {{name}}",
+    "editTitleDefault": "Edit group",
+    "columns": { "id": "ID", "displayName": "Display Name", "name": "Key", "digitOptions": "Digit Options" },
+    "actions": { "manageOptions": "Manage Digit Options" },
+    "form": { "name": "Key name", "displayName": "Display name", "submit": "Save group" },
+    "digitOptions": {
+      "title": "Digit Options · {{name}}",
+      "digits": "Digits",
+      "rangeStart": "Range Start",
+      "rangeEnd": "Range End",
+      "nextPointer": "Next Pointer",
+      "empty": "No digit options configured yet",
+      "addTitle": "Add digit option",
+      "add": "Add",
+      "added": "Digit option added successfully",
+      "deleted": "Digit option removed"
+    },
+    "deleteConfirm": { "header": "Confirm deletion", "message": "Are you sure you want to delete {{name}}?" },
+    "search": "Search groups…",
+    "empty": "No groups configured"
+  },
+  "pharmaCodes": {
+    "title": "Pharma Code Allocation",
+    "subtitle": "Allocate, block, and manage pharma codes.",
+    "allocateButton": "Allocate Pharma Code",
+    "allocateDialog": {
+      "title": "Allocate Pharma Code",
+      "allocationType": "Allocation Type",
+      "sequential": "Sequential",
+      "custom": "Custom",
+      "unallocate": "Unallocate",
+      "material": "Material",
+      "materialPlaceholder": "Search by material code or description",
+      "materialRequired": "Material is required",
+      "group": "Pharma Code Group",
+      "groupPlaceholder": "Select a group",
+      "digitOption": "Digit Option",
+      "digitOptionPlaceholder": "Select digit option",
+      "noDigitOptions": "No digit options for this group",
+      "nextSequence": "Next Sequence Number",
+      "nextSequenceHint": "This is the next available code that will be allocated",
+      "pharmaCode": "Pharma Code",
+      "pharmaCodePlaceholder": "Enter code manually",
+      "pharmaCodeRequired": "Pharma code is required",
+      "block": "Block immediately",
+      "remarks": "Remarks",
+      "remarksPlaceholder": "Optional notes",
+      "submit": "Allocate",
+      "blockAndContinue": "Block & Continue",
+      "blockedSuccess": "Sequence {{code}} has been blocked successfully",
+      "blockConfirmTitle": "Confirm Block",
+      "blockConfirmMessage": "Are you sure you want to block this pharma code immediately? This action will prevent any further changes until it is unblocked.",
+      "blockConfirmYes": "Yes, Block"
+    },
+    "columns": { "pharmaCode": "Pharma Code", "group": "Group", "status": "Status", "approval": "Approval", "productName": "Product Name", "sapCode": "SAP Code", "assignedBy": "Assigned By", "date": "Date" },
+    "actions": { "block": "Block", "unblock": "Unblock", "unallocate": "Unallocate", "approve": "Approve", "reject": "Reject", "blockTitle": "Block Pharma Code", "unblockTitle": "Unblock Pharma Code", "unallocateTitle": "Unallocate Pharma Code", "approveTitle": "Approve Allocation", "rejectTitle": "Reject Allocation" },
+    "seqDialog": { "title": "Allocate Sequential Code", "materialCode": "Material", "materialCodePlaceholder": "Search by material code or description", "materialCodeRequired": "Material is required", "group": "Pharma Code Group", "groupPlaceholder": "Select a group", "digitOption": "Digit Option", "digitOptionPlaceholder": "Select digit option", "noDigitOptions": "No digit options for this group", "nextSequence": "Next Sequence Number", "nextSequenceHint": "This is the next available code that will be allocated", "block": "Block immediately", "remarks": "Remarks", "remarksPlaceholder": "Optional notes", "submit": "Allocate" },
+    "customDialog": { "title": "Allocate Custom Code", "group": "Material group", "groupPlaceholder": "Select a group", "pharmaCode": "Pharma code", "productName": "Product name", "sapCode": "SAP material code", "materialId": "Material ID", "remarks": "Remarks", "remarksPlaceholder": "Optional notes", "submit": "Allocate" },
+    "actionDialog": { "remarks": "Remarks", "remarksPlaceholder": "Enter remarks…" },
+    "search": "Search allocations…",
+    "empty": "No allocations found"
+  },
+  "auditLogs": {
+    "title": "Audit Logs",
+    "subtitle": "View system-wide audit trail of all changes.",
+    "columns": {
+      "date": "Date/Time",
+      "user": "User",
+      "entity": "Entity",
+      "action": "Action",
+      "remarks": "Remarks"
+    },
+    "actions": {
+      "viewDetail": "View Detail"
+    },
+    "filters": {
+      "entityType": "Entity Type",
+      "action": "Action"
+    },
+    "detail": {
+      "title": "Audit Log Detail",
+      "entity": "Entity",
+      "action": "Action",
+      "user": "User",
+      "date": "Date",
+      "ip": "IP Address",
+      "remarks": "Remarks",
+      "changes": "Changes",
+      "field": "Field",
+      "before": "Before",
+      "after": "After"
+    },
+    "empty": "No audit logs found"
+  },
+  "errors": {
+    "network": "Server unreachable. Check your connection.",
+    "forbidden": "Access denied",
+    "server": "Server error"
+  },
+  "notifications": {
+    "welcomeBack": "Welcome back!",
+    "signedOut": "You have been signed out.",
+    "accountCreated": "Account created. You can sign in now.",
+    "rolesUpdated": "Roles updated for {{username}}",
+    "userCreated": "User {{username}} created successfully",
+    "plantCreated": "Plant {{name}} created successfully",
+    "plantUpdated": "Plant {{name}} updated successfully",
+    "plantDeleted": "Plant {{name}} deleted successfully",
+    "companyCodeCreated": "Company code {{name}} created successfully",
+    "companyCodeUpdated": "Company code {{name}} updated successfully",
+    "companyCodeDeleted": "Company code {{name}} deleted successfully",
+    "materialCreated": "Material {{code}} created successfully",
+    "materialUpdated": "Material {{code}} updated successfully",
+    "materialDeleted": "Material {{code}} deleted successfully",
+    "pharmaGroupCreated": "Group {{name}} created successfully",
+    "pharmaGroupUpdated": "Group {{name}} updated successfully",
+    "pharmaGroupDeleted": "Group {{name}} deleted successfully",
+    "pharmaCodeAllocated": "Pharma code {{code}} allocated successfully",
+    "pharmaCodeUnallocated": "Pharma code {{code}} unallocated",
+    "pharmaCodeBlocked": "Pharma code {{code}} blocked",
+    "pharmaCodeUnblocked": "Pharma code {{code}} unblocked",
+    "pharmaCodeApproved": "Pharma code {{code}} approved",
+    "pharmaCodeRejected": "Pharma code {{code}} rejected",
+    "noPageAccess": "You do not have access to that page."
+  }
+}

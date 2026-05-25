@@ -1,0 +1,11 @@
+<app-page-header [title]="'pharmaGroups.title' | translate" [subtitle]="'pharmaGroups.subtitle' | translate">
+  <button actions pButton type="button" icon="pi pi-plus" [label]="'pharmaGroups.createButton' | translate" [disabled]="facade.loading()" (click)="onCreate()"></button>
+  <button actions pButton type="button" class="p-button-text" icon="pi pi-refresh" [label]="'common.refresh' | translate" [disabled]="facade.loading()" (click)="onRefresh()"></button>
+</app-page-header>
+
+<app-data-table [config]="tableConfig()" [data]="facade.items()" [total]="facade.total()" [loading]="facade.loading()" (queryChange)="onQueryChange($event)" (rowAction)="onAction($event)" />
+
+<app-create-group-dialog [visible]="createDialogOpen()" [saving]="facade.saving()" (visibleChange)="onCreateDialogVisibility($event)" (save)="onCreateSave($event)" />
+<app-update-group-dialog [visible]="updateDialogOpen()" [group]="editing()" [saving]="facade.saving()" (visibleChange)="onUpdateDialogVisibility($event)" (save)="onUpdateSave($event)" />
+<app-digit-options-dialog [visible]="optionsDialogOpen()" [group]="managingOptions()" (visibleChange)="onOptionsDialogVisibility($event)" (groupUpdated)="onGroupUpdated($event)" />
+<p-confirmDialog />

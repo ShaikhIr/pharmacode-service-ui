@@ -1,0 +1,54 @@
+.dyn-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.section {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+legend {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--app-text);
+  small {
+    display: block;
+    color: var(--app-muted);
+    font-weight: 400;
+    font-size: 0.85rem;
+    margin-top: 0.15rem;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.field-cell {
+  grid-column: span 12;
+}
+
+@media (min-width: 768px) {
+  .col-12 { grid-column: span 12; }
+  .col-6  { grid-column: span 6;  }
+  .col-4  { grid-column: span 4;  }
+  .col-3  { grid-column: span 3;  }
+  .md\:col-12 { grid-column: span 12; }
+  .md\:col-6  { grid-column: span 6;  }
+  .md\:col-4  { grid-column: span 4;  }
+  .md\:col-3  { grid-column: span 3;  }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--surface-border, #e5e7eb);
+}

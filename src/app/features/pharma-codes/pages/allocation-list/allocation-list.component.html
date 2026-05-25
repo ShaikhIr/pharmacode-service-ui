@@ -1,0 +1,11 @@
+<app-page-header [title]="'pharmaCodes.title' | translate" [subtitle]="'pharmaCodes.subtitle' | translate">
+  @if (canAllocate()) {
+    <button actions pButton type="button" icon="pi pi-plus" [label]="'pharmaCodes.allocateButton' | translate" [disabled]="facade.loading()" (click)="allocateDialogOpen.set(true)"></button>
+  }
+  <button actions pButton type="button" class="p-button-text" icon="pi pi-refresh" [label]="'common.refresh' | translate" [disabled]="facade.loading()" (click)="onRefresh()"></button>
+</app-page-header>
+
+<app-data-table [config]="tableConfig()" [data]="facade.items()" [total]="facade.total()" [loading]="facade.loading()" (queryChange)="onQueryChange($event)" (rowAction)="onAction($event)" />
+
+<app-allocate-pharma-code-dialog [visible]="allocateDialogOpen()" [saving]="facade.saving()" (visibleChange)="onAllocateDialogVisibility($event)" (saveSequential)="onAllocateSequential($event)" (saveCustom)="onAllocateCustom($event)" (saveFromAvailable)="onAllocateFromAvailable($event)" />
+<app-action-dialog [visible]="actionDialogOpen()" [saving]="facade.saving()" [title]="actionTitle()" [remarksRequired]="actionRemarksRequired()" (visibleChange)="onActionDialogVisibility($event)" (save)="onActionSave($event)" />

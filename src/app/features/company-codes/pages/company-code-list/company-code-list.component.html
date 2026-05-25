@@ -1,0 +1,50 @@
+<app-page-header
+  [title]="'companyCodes.title' | translate"
+  [subtitle]="'companyCodes.subtitle' | translate"
+>
+  <button
+    actions
+    pButton
+    type="button"
+    icon="pi pi-plus"
+    [label]="'companyCodes.createButton' | translate"
+    [disabled]="facade.loading()"
+    (click)="onCreateCompanyCode()"
+  ></button>
+  <button
+    actions
+    pButton
+    type="button"
+    class="p-button-text"
+    icon="pi pi-refresh"
+    [label]="'common.refresh' | translate"
+    [disabled]="facade.loading()"
+    (click)="onRefresh()"
+  ></button>
+</app-page-header>
+
+<app-data-table
+  [config]="tableConfig()"
+  [data]="facade.items()"
+  [total]="facade.total()"
+  [loading]="facade.loading()"
+  (queryChange)="onQueryChange($event)"
+  (rowAction)="onAction($event)"
+/>
+
+<app-create-company-code-dialog
+  [visible]="createDialogOpen()"
+  [saving]="facade.saving()"
+  (visibleChange)="onCreateDialogVisibility($event)"
+  (save)="onCreateSave($event)"
+/>
+
+<app-update-company-code-dialog
+  [visible]="updateDialogOpen()"
+  [companyCode]="editing()"
+  [saving]="facade.saving()"
+  (visibleChange)="onUpdateDialogVisibility($event)"
+  (save)="onUpdateSave($event)"
+/>
+
+<p-confirmDialog />

@@ -1,0 +1,52 @@
+<aside class="sidebar" [class.collapsed]="collapsed()" aria-label="Primary navigation">
+  <div class="brand">
+    <i class="pi pi-prime"></i>
+    @if (!collapsed()) {
+      <span>{{ 'app.name' | translate }}</span>
+    }
+  </div>
+
+  <nav>
+    <ul>
+      @for (item of items(); track item.labelKey) {
+        @if (item.route) {
+          <li>
+            <a
+              [routerLink]="item.route"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: false }"
+              [attr.title]="collapsed() ? (item.labelKey | translate) : null"
+            >
+              <i [class]="item.icon"></i>
+              @if (!collapsed()) {
+                <span>{{ item.labelKey | translate }}</span>
+              }
+            </a>
+          </li>
+        } @else if (item.children?.length) {
+          <li class="group">
+            @if (!collapsed()) {
+              <span class="group-title">{{ item.labelKey | translate }}</span>
+            }
+            <ul>
+              @for (child of item.children!; track child.labelKey) {
+                <li>
+                  <a
+                    [routerLink]="child.route"
+                    routerLinkActive="active"
+                    [attr.title]="collapsed() ? (child.labelKey | translate) : null"
+                  >
+                    <i [class]="child.icon"></i>
+                    @if (!collapsed()) {
+                      <span>{{ child.labelKey | translate }}</span>
+                    }
+                  </a>
+                </li>
+              }
+            </ul>
+          </li>
+        }
+      }
+    </ul>
+  </nav>
+</aside>
