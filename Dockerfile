@@ -11,7 +11,7 @@ COPY . .
 RUN npm run build:prod
 
 # ---------- Runtime stage ----------
-FROM nginx:1.27-alpine AS runtime
+FROM nginx:1.31-alpine AS runtime
 
 # Drop privileges where possible — alpine nginx already runs worker procs as `nginx`
 RUN rm -rf /usr/share/nginx/html/*
